@@ -1,49 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clean Kathmandu — SDG 11 Waste Management Directory</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23047857'/%3E%3Cpath d='M15 24A8 8 0 0 1 13.5 8.2C19.8 7 21.5 6.4 24 3.5c1.2 2.4 2.4 5 2.4 9.5 0 6.2-5.4 11-11.4 11Z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M6 25c0-3.4 2.1-6 5.8-6.8 2.8-.6 5.4-2.2 6.5-3.4' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <title>Clean Kathmandu — SDG 11 Waste Guide &amp; Directory</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23047857'/%3E%3Cpath d='M15 24A8 8 0 0 1 13.5 8.2C19.8 7 21.5 6.4 24 3.5c1.2 2.4 2.4 5 2.4 9.5 0 6.2-5.4 11-11.4 11Z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M6 25c0-3.4 2.1-6 5.8-6.8 2.8-.6 5.4-2.2 6.5-3.4' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
+
 <body id="top">
     <header class="site-header">
         <div class="container header-inner">
             <a href="#top" class="brand">
-                <svg class="brand-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                <svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
                 </svg>
                 <span>Clean Kathmandu</span>
             </a>
 
             <nav class="nav-links" aria-label="Main navigation">
-                <a href="#top" class="nav-link is-active">Home</a>
+                <a href="#helper" class="nav-link">Sort</a>
+                <a href="#schedule" class="nav-link">Pickup</a>
                 <a href="#records" class="nav-link">Directory</a>
                 <a href="#insights" class="nav-link">Insights</a>
-                <a href="#report" class="nav-link">Add</a>
             </nav>
 
             <div class="header-actions">
-                <button type="button" id="nav-fav-btn" class="btn-fav-nav" aria-pressed="false">
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                <button type="button" id="nav-fav-btn" class="btn-fav-nav" aria-pressed="false"
+                    title="Show saved organizations">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
                     </svg>
-                    <span class="btn-fav-label">Favourites</span>
                     <span id="fav-count" class="count-pill">0</span>
                 </button>
 
-                <a href="#report" class="btn btn-primary btn-sm">+ Add Listing</a>
+                <a href="#report" class="btn btn-primary btn-sm">+ Add</a>
 
-                <button type="button" id="theme-toggle" class="btn-icon" aria-label="Toggle dark mode" title="Toggle dark mode">
-                    <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                <button type="button" id="theme-toggle" class="btn-icon" aria-label="Toggle dark mode"
+                    title="Toggle dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
                     </svg>
-                    <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"/>
-                        <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2" />
+                        <path d="M12 20v2" />
+                        <path d="m4.93 4.93 1.41 1.41" />
+                        <path d="m17.66 17.66 1.41 1.41" />
+                        <path d="M2 12h2" />
+                        <path d="M20 12h2" />
+                        <path d="m6.34 17.66-1.41 1.41" />
+                        <path d="m19.07 4.93-1.41 1.41" />
                     </svg>
                 </button>
             </div>
@@ -51,85 +67,206 @@
     </header>
 
     <main>
-        <!-- Hero Section -->
+        <!-- Hero -->
         <section class="hero-section">
             <div class="container hero-inner">
-                <span class="sdg-pill">SDG 11 &middot; Sustainable Cities &amp; Communities</span>
-                <h1>Cleaner cities, <span class="text-accent">closer to you.</span></h1>
+                <span class="sdg-pill">SDG 11 &middot; Kathmandu Valley</span>
+                <h1>Sort smarter. <span class="text-accent">Never miss a pickup.</span></h1>
                 <p class="hero-subtitle">
-                    Find verified waste management organizations across Kathmandu, Lalitpur, and Bhaktapur.
+                    Sort household waste, track neighborhood pickup days, and find local recyclers.
                 </p>
 
                 <form id="hero-search-form" class="hero-search-form" role="search">
-                    <svg class="hero-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="8"/>
-                        <path d="m21 21-4.3-4.3"/>
+                    <svg class="hero-search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
                     </svg>
-                    <input
-                        type="search"
-                        id="hero-search-input"
-                        placeholder="Search organization, area, or service..."
-                        aria-label="Search organizations"
-                        autocomplete="off"
-                    >
+                    <input type="search" id="hero-search-input"
+                        placeholder="Search organization, area, or waste type..."
+                        aria-label="Search organizations or waste services" autocomplete="off">
                     <button type="submit" class="btn btn-primary">Search</button>
                 </form>
 
-                <div class="quick-chips" aria-label="Quick filters">
-                    <button type="button" class="quick-chip" data-quick-district="Kathmandu">Kathmandu</button>
-                    <button type="button" class="quick-chip" data-quick-district="Lalitpur">Lalitpur</button>
-                    <button type="button" class="quick-chip" data-quick-district="Bhaktapur">Bhaktapur</button>
-                    <button type="button" class="quick-chip" data-quick-category="Recycling & 3R">Recycling &amp; 3R</button>
-                    <button type="button" class="quick-chip" data-quick-category="Solid Waste Collection">Collection</button>
+                <div class="quick-chips" aria-label="Quick actions">
+                    <button type="button" class="quick-chip quick-chip-accent" data-quick-jump="schedule">Ratopul
+                        Mon/Thu</button>
+                    <button type="button" class="quick-chip" data-quick-helper="organic">Kitchen waste</button>
+                    <button type="button" class="quick-chip" data-quick-helper="ewaste">E-waste</button>
+                    <button type="button" class="quick-chip" data-quick-category="Recycling & 3R">Recycling &amp;
+                        3R</button>
                 </div>
+
+                <p class="hero-stats" aria-label="Directory summary">
+                    <strong id="stat-total">15</strong> organizations &middot;
+                    Kathmandu <span id="stat-ktm">10</span> &middot;
+                    Lalitpur <span id="stat-lalitpur">3</span> &middot;
+                    Bhaktapur <span id="stat-bhaktapur">2</span>
+                </p>
             </div>
         </section>
 
-        <!-- Stats Band -->
-        <section class="stats-section" aria-label="Directory statistics">
-            <div class="container stats-grid">
-                <div class="stat-item">
-                    <span class="stat-value" id="stat-total">15</span>
-                    <span class="stat-label">Organizations &middot; 3 districts</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-value" id="stat-ktm">10</span>
-                    <span class="stat-label">Kathmandu</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-value" id="stat-lalitpur">3</span>
-                    <span class="stat-label">Lalitpur</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-value" id="stat-bhaktapur">2</span>
-                    <span class="stat-label">Bhaktapur</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Directory Section -->
-        <section id="records" class="section-pad">
+        <!-- Waste Helper -->
+        <section id="helper" class="section-pad section-border-top">
             <div class="container">
                 <div class="section-head">
                     <div>
-                        <h2>Find Organization</h2>
-                        <p class="section-sub">Search and filter waste management services across Kathmandu Valley.</p>
+                        <h2>What do I do with this?</h2>
+                        <p class="section-sub">Type an item or pick a waste type for sorting tips and local services.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="helper-shell">
+                    <div class="helper-controls">
+                        <div class="helper-search-wrap">
+                            <svg class="helper-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.3-4.3" />
+                            </svg>
+                            <input type="search" id="helper-input" class="input-control helper-input"
+                                placeholder="Try: banana peel, plastic bottle, old phone, glass, battery..."
+                                aria-label="Search household waste item" autocomplete="off">
+                        </div>
+
+                        <div id="helper-chips" class="helper-chips" role="tablist" aria-label="Common waste items">
+                            <button type="button" class="helper-chip is-active" data-waste-guide="organic" role="tab"
+                                aria-selected="true">Kitchen</button>
+                            <button type="button" class="helper-chip" data-waste-guide="plastic" role="tab"
+                                aria-selected="false">Plastic</button>
+                            <button type="button" class="helper-chip" data-waste-guide="paper" role="tab"
+                                aria-selected="false">Paper</button>
+                            <button type="button" class="helper-chip" data-waste-guide="glass-metal" role="tab"
+                                aria-selected="false">Glass &amp; Metal</button>
+                            <button type="button" class="helper-chip" data-waste-guide="ewaste" role="tab"
+                                aria-selected="false">E-Waste</button>
+                            <button type="button" class="helper-chip" data-waste-guide="hazardous" role="tab"
+                                aria-selected="false">Batteries</button>
+                            <button type="button" class="helper-chip" data-waste-guide="residual" role="tab"
+                                aria-selected="false">Residual</button>
+                        </div>
+                    </div>
+
+                    <div id="helper-result" class="helper-result" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pickup Schedule -->
+        <section id="schedule" class="section-pad section-border-top">
+            <div class="container container-medium">
+                <div class="section-head">
+                    <div>
+                        <h2>Pickup Schedule</h2>
+                        <p class="section-sub">Track collection days and see when the next truck arrives.</p>
+                    </div>
+                    <button type="button" id="toggle-schedule-form" class="btn btn-outline btn-sm" aria-expanded="false"
+                        aria-controls="schedule-form-panel">
+                        + Add your area
+                    </button>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="schedule-area-tabs" id="schedule-area-tabs" aria-label="Saved neighborhoods"></div>
+
+                    <div id="schedule-status-banner" class="schedule-status" aria-live="polite"></div>
+
+                    <div id="schedule-week-grid" class="week-grid" aria-label="Weekly pickup days"></div>
+
+                    <p id="schedule-meta" class="schedule-meta"></p>
+
+                    <div id="schedule-form-panel" class="schedule-drawer" hidden>
+                        <form id="schedule-form" novalidate>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="sched-area">Area / Tole <span class="req">*</span></label>
+                                    <input type="text" id="sched-area" class="input-control"
+                                        placeholder="e.g., Baneshwor, Kupondole" required>
+                                </div>
+
+                                <div class="field">
+                                    <label for="sched-district">District</label>
+                                    <select id="sched-district" class="input-control">
+                                        <option value="Kathmandu">Kathmandu</option>
+                                        <option value="Lalitpur">Lalitpur</option>
+                                        <option value="Bhaktapur">Bhaktapur</option>
+                                    </select>
+                                </div>
+
+                                <div class="field field-full">
+                                    <span class="field-label" id="pickup-days-label">Pickup Days <span
+                                            class="req">*</span></span>
+                                    <div class="day-picker" id="sched-day-picker" role="group"
+                                        aria-labelledby="pickup-days-label">
+                                        <label class="day-toggle"><input type="checkbox"
+                                                value="0"><span>Sun</span></label>
+                                        <label class="day-toggle"><input type="checkbox"
+                                                value="1"><span>Mon</span></label>
+                                        <label class="day-toggle"><input type="checkbox"
+                                                value="2"><span>Tue</span></label>
+                                        <label class="day-toggle"><input type="checkbox"
+                                                value="3"><span>Wed</span></label>
+                                        <label class="day-toggle"><input type="checkbox"
+                                                value="4"><span>Thu</span></label>
+                                        <label class="day-toggle"><input type="checkbox"
+                                                value="5"><span>Fri</span></label>
+                                        <label class="day-toggle"><input type="checkbox"
+                                                value="6"><span>Sat</span></label>
+                                    </div>
+                                </div>
+
+                                <div class="field field-full">
+                                    <label for="sched-note">Note (optional)</label>
+                                    <input type="text" id="sched-note" class="input-control"
+                                        placeholder="e.g., Morning 7:30 AM bell">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-sm">Save Schedule</button>
+                                <p id="schedule-form-msg" class="form-message" role="status" aria-live="polite"></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <p class="field-footnote">
+                    <strong>Field note (Ratopul):</strong> Observed Monday &amp; Thursday pickup (3-day gap) with
+                    limited public dustbins — store waste sealed indoors until collection morning.
+                </p>
+            </div>
+        </section>
+
+        <!-- Directory -->
+        <section id="records" class="section-pad section-border-top">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Directory</h2>
+                        <p class="section-sub">Verified waste management services across Kathmandu Valley.</p>
                     </div>
                     <button type="button" id="reset-filters" class="btn-text" hidden>Reset</button>
                 </div>
 
                 <div class="filter-bar">
-                    <input
-                        type="search"
-                        id="search"
-                        class="input-control"
-                        placeholder="Search name, area, service..."
-                        aria-label="Search organizations"
-                        autocomplete="off"
-                    >
+                    <input type="search" id="search" class="input-control" placeholder="Search name or area..."
+                        aria-label="Search organizations" autocomplete="off">
+
+                    <select id="waste-filter" class="input-control" aria-label="Filter by waste type">
+                        <option value="all">All waste types</option>
+                        <option value="Organic / Kitchen">Organic / Kitchen</option>
+                        <option value="Plastic & Paper">Plastic &amp; Paper</option>
+                        <option value="Metal & Glass">Metal &amp; Glass</option>
+                        <option value="E-Waste">E-Waste</option>
+                        <option value="Household">Household</option>
+                        <option value="Policy & Guidance">Policy &amp; Guidance</option>
+                    </select>
 
                     <select id="category-filter" class="input-control" aria-label="Filter by category">
-                        <option value="all">All Categories</option>
+                        <option value="all">All categories</option>
                         <option value="Solid Waste Collection">Solid Waste Collection</option>
                         <option value="Recycling & 3R">Recycling &amp; 3R</option>
                         <option value="Community & Composting">Community &amp; Composting</option>
@@ -138,30 +275,30 @@
                     </select>
 
                     <select id="district-filter" class="input-control" aria-label="Filter by district">
-                        <option value="all">All Districts</option>
+                        <option value="all">All districts</option>
                         <option value="Kathmandu">Kathmandu</option>
                         <option value="Lalitpur">Lalitpur</option>
                         <option value="Bhaktapur">Bhaktapur</option>
                     </select>
-
-                    <select id="sort" class="input-control" aria-label="Sort organizations">
-                        <option value="default">Sort: Default</option>
-                        <option value="name-asc">Sort: Name A–Z</option>
-                        <option value="name-desc">Sort: Name Z–A</option>
-                        <option value="district">Sort: District</option>
-                    </select>
                 </div>
 
                 <div class="filter-meta">
-                    <div class="toggle-pills">
+                    <div class="filter-meta-left">
                         <label class="toggle-pill">
                             <input type="checkbox" id="fav-only-checkbox">
-                            <span>Favourites</span>
+                            <span>Saved only</span>
                         </label>
+                        <span class="results-count" aria-live="polite">
+                            <span id="total-records">0</span> of <span id="all-records-count">0</span>
+                        </span>
                     </div>
-                    <span class="results-count" aria-live="polite">
-                        <span id="total-records">0</span> of <span id="all-records-count">0</span> organizations
-                    </span>
+
+                    <select id="sort" class="sort-inline" aria-label="Sort organizations">
+                        <option value="default">Sort: Default</option>
+                        <option value="name-asc">Name A–Z</option>
+                        <option value="name-desc">Name Z–A</option>
+                        <option value="district">District</option>
+                    </select>
                 </div>
 
                 <div id="records-container" class="org-grid" aria-live="polite">
@@ -170,17 +307,21 @@
             </div>
         </section>
 
-        <!-- Insights Section (computed using reduce) -->
+        <!-- Insights -->
         <section id="insights" class="section-pad section-border-top">
-            <div class="container">
+            <div class="container container-medium">
                 <div class="section-head">
                     <div>
                         <h2>Insights</h2>
-                        <p class="section-sub">Distribution of waste management organizations across the valley.</p>
+                        <p class="section-sub">How services are distributed across the valley.</p>
                     </div>
                     <div class="segmented-control" role="tablist" aria-label="Chart grouping">
-                        <button type="button" class="seg-btn is-active" data-chart-mode="category" role="tab" aria-selected="true">Category</button>
-                        <button type="button" class="seg-btn" data-chart-mode="district" role="tab" aria-selected="false">District</button>
+                        <button type="button" class="seg-btn is-active" data-chart-mode="category" role="tab"
+                            aria-selected="true">Category</button>
+                        <button type="button" class="seg-btn" data-chart-mode="district" role="tab"
+                            aria-selected="false">District</button>
+                        <button type="button" class="seg-btn" data-chart-mode="wasteType" role="tab"
+                            aria-selected="false">Waste Type</button>
                     </div>
                 </div>
 
@@ -191,21 +332,20 @@
             </div>
         </section>
 
-        <!-- Add Organization Form -->
+        <!-- Add Organization -->
         <section id="report" class="section-pad section-border-top">
             <div class="container container-narrow">
                 <div class="form-header">
                     <h2>Add Organization</h2>
-                    <p class="section-sub">
-                        Add a local waste management service. Saved in your browser via <code>localStorage</code>.
-                    </p>
+                    <p class="section-sub">Contribute a local waste service (saved locally in your browser).</p>
                 </div>
 
                 <form id="report-form" class="form-card" novalidate>
                     <div class="form-grid">
                         <div class="field">
                             <label for="org-name">Name <span class="req">*</span></label>
-                            <input type="text" id="org-name" class="input-control" placeholder="e.g., Green Valley Recyclers" required>
+                            <input type="text" id="org-name" class="input-control"
+                                placeholder="e.g., Green Valley Recyclers" required>
                         </div>
 
                         <div class="field">
@@ -222,7 +362,8 @@
 
                         <div class="field">
                             <label for="org-location">Area / Street <span class="req">*</span></label>
-                            <input type="text" id="org-location" class="input-control" placeholder="e.g., Ratopul, Kathmandu" required>
+                            <input type="text" id="org-location" class="input-control"
+                                placeholder="e.g., Ratopul, Kathmandu" required>
                         </div>
 
                         <div class="field">
@@ -237,12 +378,13 @@
 
                         <div class="field field-full">
                             <label for="org-description">Description <span class="req">*</span></label>
-                            <input type="text" id="org-description" class="input-control" placeholder="Brief summary of waste management services..." required>
+                            <input type="text" id="org-description" class="input-control"
+                                placeholder="Brief summary of services..." required>
                         </div>
                     </div>
 
                     <div class="form-actions">
-                        <button type="submit" class="btn btn-primary">Save Organization</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
                         <button type="reset" class="btn-text" id="form-clear-btn">Clear</button>
                         <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
                     </div>
@@ -252,30 +394,16 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <svg class="brand-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                    </svg>
-                    <strong>Clean Kathmandu</strong>
-                    <span class="footer-sep">&middot;</span>
-                    <span class="footer-tagline">Cleaner cities, closer to you.</span>
-                </div>
-
-                <div class="footer-links">
-                    <a href="#records">Directory</a>
-                    <a href="#insights">Insights</a>
-                    <a href="#report">Add Listing</a>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <span>&copy; 2026 Clean Kathmandu &middot; UN SDG 11</span>
-                <a href="#top" class="top-link">Top &uarr;</a>
+        <div class="container footer-inner">
+            <span class="footer-copy">Clean Kathmandu &middot; UN SDG 11</span>
+            <div class="footer-links">
+                <a href="#helper">Sort</a>
+                <a href="#schedule">Pickup</a>
+                <a href="#records">Directory</a>
+                <a href="#top">Top &uarr;</a>
             </div>
         </div>
     </footer>
 </body>
+
 </html>

@@ -6,6 +6,7 @@
     "district": "Kathmandu",
     "category": "Advocacy & Conservation",
     "type": "Umbrella Association",
+    "wasteTypes": ["Household", "Policy & Guidance"],
     "description": "Umbrella association for waste management organizations and private companies."
   },
   {
@@ -15,6 +16,7 @@
     "district": "Kathmandu",
     "category": "Recycling & 3R",
     "type": "Social Enterprise",
+    "wasteTypes": ["Plastic & Paper", "Metal & Glass"],
     "description": "Recyclable waste collection connecting households with local waste workers."
   },
   {
@@ -24,6 +26,7 @@
     "district": "Kathmandu",
     "category": "Community & Composting",
     "type": "Non-Profit",
+    "wasteTypes": ["Organic / Kitchen", "Plastic & Paper", "Policy & Guidance"],
     "description": "Waste reduction, recycling programs, and community awareness."
   },
   {
@@ -33,6 +36,7 @@
     "district": "Kathmandu",
     "category": "Solid Waste Collection",
     "type": "Private Company",
+    "wasteTypes": ["Household", "Organic / Kitchen"],
     "description": "Solid waste collection and urban waste management."
   },
   {
@@ -42,6 +46,7 @@
     "district": "Kathmandu",
     "category": "Advocacy & Conservation",
     "type": "Research & Advocacy",
+    "wasteTypes": ["Plastic & Paper", "Policy & Guidance"],
     "description": "Environmental research and waste reduction awareness."
   },
   {
@@ -51,6 +56,7 @@
     "district": "Kathmandu",
     "category": "Advocacy & Conservation",
     "type": "Non-Profit",
+    "wasteTypes": ["Household", "Policy & Guidance"],
     "description": "Environmental conservation and local waste management."
   },
   {
@@ -60,6 +66,7 @@
     "district": "Kathmandu",
     "category": "Municipal Management",
     "type": "Municipal Department",
+    "wasteTypes": ["Household", "Organic / Kitchen", "Policy & Guidance"],
     "description": "Municipal waste management coordination for Kathmandu."
   },
   {
@@ -69,6 +76,7 @@
     "district": "Kathmandu",
     "category": "Municipal Management",
     "type": "Municipal Facility",
+    "wasteTypes": ["Household", "Organic / Kitchen"],
     "description": "Waste transfer station and municipal solid waste handling."
   },
   {
@@ -78,6 +86,7 @@
     "district": "Kathmandu",
     "category": "Solid Waste Collection",
     "type": "Private Company",
+    "wasteTypes": ["Household", "Organic / Kitchen"],
     "description": "Door-to-door household waste collection services."
   },
   {
@@ -87,6 +96,7 @@
     "district": "Kathmandu",
     "category": "Solid Waste Collection",
     "type": "Private Company",
+    "wasteTypes": ["Household", "Organic / Kitchen"],
     "description": "Municipal and household waste collection services."
   },
   {
@@ -96,6 +106,7 @@
     "district": "Lalitpur",
     "category": "Community & Composting",
     "type": "Community Organization",
+    "wasteTypes": ["Organic / Kitchen", "Plastic & Paper"],
     "description": "Community waste management and organic composting."
   },
   {
@@ -105,6 +116,7 @@
     "district": "Lalitpur",
     "category": "Community & Composting",
     "type": "Women-Led Group",
+    "wasteTypes": ["Organic / Kitchen", "Plastic & Paper", "Metal & Glass"],
     "description": "Women-led community waste management and recycling."
   },
   {
@@ -114,6 +126,7 @@
     "district": "Lalitpur",
     "category": "Solid Waste Collection",
     "type": "Private Company",
+    "wasteTypes": ["Household", "Organic / Kitchen"],
     "description": "Household waste collection and transportation."
   },
   {
@@ -123,6 +136,7 @@
     "district": "Bhaktapur",
     "category": "Recycling & 3R",
     "type": "Social Enterprise",
+    "wasteTypes": ["Plastic & Paper", "Metal & Glass", "E-Waste"],
     "description": "Recycling, dry waste collection, and e-waste management."
   },
   {
@@ -132,6 +146,7 @@
     "district": "Bhaktapur",
     "category": "Recycling & 3R",
     "type": "Private Service",
+    "wasteTypes": ["Plastic & Paper", "Household"],
     "description": "Solid waste management and 3R pollution control services."
   }
 ]
