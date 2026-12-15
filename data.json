@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "name": "Solid Waste Management Association Nepal (SWMAN)",
+    "location": "Ratopul, Kathmandu",
+    "district": "Kathmandu",
+    "category": "Advocacy & Conservation",
+    "type": "Umbrella Association",
+    "description": "Umbrella association for waste management organizations and private companies."
+  },
+  {
+    "id": 2,
+    "name": "Khaalisisi",
+    "location": "Kathmandu",
+    "district": "Kathmandu",
+    "category": "Recycling & 3R",
+    "type": "Social Enterprise",
+    "description": "Recyclable waste collection connecting households with local waste workers."
+  },
+  {
+    "id": 3,
+    "name": "CLEAN UP NEPAL",
+    "location": "Baluwatar, Kathmandu",
+    "district": "Kathmandu",
+    "category": "Community & Composting",
+    "type": "Non-Profit",
+    "description": "Waste reduction, recycling programs, and community awareness."
+  },
+  {
+    "id": 4,
+    "name": "Waste Concern Pvt Ltd",
+    "location": "Koteshwor, Kathmandu",
+    "district": "Kathmandu",
+    "category": "Solid Waste Collection",
+    "type": "Private Company",
+    "description": "Solid waste collection and urban waste management."
+  },
+  {
+    "id": 5,
+    "name": "LEAD Nepal",
+    "location": "Lainchaur, Kathmandu",
+    "district": "Kathmandu",
+    "category": "Advocacy & Conservation",
+    "type": "Research & Advocacy",
+    "description": "Environmental research and waste reduction awareness."
+  },
+  {
+    "id": 6,
+    "name": "Environment Conservation Initiative",
+    "location": "Pashupati Sadak, Kathmandu",
+    "district": "Kathmandu",
+    "category": "Advocacy & Conservation",
+    "type": "Non-Profit",
+    "description": "Environmental conservation and local waste management."
+  },
+  {
+    "id": 7,
+    "name": "Environment Management Organisation (वातावरण व्यवस्थापन विभाग)",
+    "location": "Kathmandu Metropolitan City",
+    "district": "Kathmandu",
+    "category": "Municipal Management",
+    "type": "Municipal Department",
+    "description": "Municipal waste management coordination for Kathmandu."
+  },
+  {
+    "id": 8,
+    "name": "Environment Management Department, Transfer Station, Teku",
+    "location": "Teku, Kathmandu",
+    "district": "Kathmandu",
+    "category": "Municipal Management",
+    "type": "Municipal Facility",
+    "description": "Waste transfer station and municipal solid waste handling."
+  },
+  {
+    "id": 9,
+    "name": "Nepsemyak Sewa Pvt. Ltd. (Maharajgunj Branch)",
+    "location": "Maharajgunj, Kathmandu",
+    "district": "Kathmandu",
+    "category": "Solid Waste Collection",
+    "type": "Private Company",
+    "description": "Door-to-door household waste collection services."
+  },
+  {
+    "id": 10,
+    "name": "Nirakar Sarsafai Sewa",
+    "location": "Gothatar, Kathmandu",
+    "district": "Kathmandu",
+    "category": "Solid Waste Collection",
+    "type": "Private Company",
+    "description": "Municipal and household waste collection services."
+  },
+  {
+    "id": 11,
+    "name": "NEPCEMAC",
+    "location": "Ekantakuna, Lalitpur",
+    "district": "Lalitpur",
+    "category": "Community & Composting",
+    "type": "Community Organization",
+    "description": "Community waste management and organic composting."
+  },
+  {
+    "id": 12,
+    "name": "Women Environment Preservation Committee (WEPCO)",
+    "location": "Kupondole, Lalitpur",
+    "district": "Lalitpur",
+    "category": "Community & Composting",
+    "type": "Women-Led Group",
+    "description": "Women-led community waste management and recycling."
+  },
+  {
+    "id": 13,
+    "name": "Nepsemyak Sewa Pvt. Ltd.",
+    "location": "Bagdol, Lalitpur",
+    "district": "Lalitpur",
+    "category": "Solid Waste Collection",
+    "type": "Private Company",
+    "description": "Household waste collection and transportation."
+  },
+  {
+    "id": 14,
+    "name": "Doko Recyclers",
+    "location": "Sanothimi, Bhaktapur",
+    "district": "Bhaktapur",
+    "category": "Recycling & 3R",
+    "type": "Social Enterprise",
+    "description": "Recycling, dry waste collection, and e-waste management."
+  },
+  {
+    "id": 15,
+    "name": "Nepal Fulbari Waste 3R Pollution Control Service",
+    "location": "Gamcha, Bhaktapur",
+    "district": "Bhaktapur",
+    "category": "Recycling & 3R",
+    "type": "Private Service",
+    "description": "Solid waste management and 3R pollution control services."
+  }
+]
