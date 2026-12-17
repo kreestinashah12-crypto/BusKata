@@ -1,18 +1,22 @@
 /* ---------- Variables (colour yahi bata badalne) ---------- */
 :root {
+  --navy: #0f2a4a;
+  --teal: #0b6e78;
   --blue: #1f4e79;
-  --blue-light: #e8f0f8;
+  --blue-light: #e3f1f3;
+  --amber: #f59e0b;
   --text: #1a202c;
   --muted: #4a5568;
-  --bg: #f6f8fa;
+  --bg: #f1f6fa;
   --white: #ffffff;
   --border: #cbd5e0;
   --error: #b00020;
-  --radius: 10px;
+  --radius: 14px;
 }
 
 /* ---------- Base (mobile first) ---------- */
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -22,25 +26,70 @@ body {
   background: var(--bg);
 }
 
-main { padding: 1rem; max-width: 1100px; margin: 0 auto; }
-section { margin-bottom: 2rem; }
-h1 { font-size: 1.7rem; margin-bottom: 0.5rem; }
-h2 { font-size: 1.3rem; }
+main { padding: 1.25rem 1rem; max-width: 1100px; margin: 0 auto; }
+section { margin-bottom: 2.5rem; scroll-margin-top: 1rem; }
+h2 { font-size: 1.4rem; color: var(--navy); }
 a { color: var(--blue); }
 
-/* ---------- Header: Flexbox ---------- */
-.site-header {
+/* ---------- Hero (Flexbox, bich ma) ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  min-height: 80vh;
+  padding: 2rem 1rem 3rem;
+  color: var(--white);
+  background: linear-gradient(160deg, var(--navy) 0%, var(--teal) 100%);
+  border-bottom: 6px dashed var(--amber);
+}
+.hero-title {
+  margin: 0;
+  font-size: 3rem;
+  letter-spacing: 1px;
+}
+.slogan {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 1.1rem;
+}
+.hero nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  background: var(--white);
-  border-bottom: 1px solid var(--border);
+  margin-top: 0.75rem;
 }
-.logo { margin: 0; font-weight: 700; font-size: 1.2rem; color: var(--blue); }
-.site-header nav { display: flex; gap: 1rem; }
+.hero nav a {
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+}
+.hero nav a:hover { background: var(--white); color: var(--navy); }
+.cta {
+  margin-top: 0.5rem;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  background: var(--amber);
+  color: #1a1a1a;
+  font-weight: 700;
+  text-decoration: none;
+}
+.cta:hover { background: #fbbf24; }
+
+/* ---------- Panels (About, Report) ---------- */
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
 
 /* ---------- Controls (search, filter, sort) ---------- */
 .controls {
@@ -58,18 +107,18 @@ input[type="search"], input[type="text"], input[type="number"], select {
   padding: 0.6rem;
   font-size: 1rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--white);
 }
 .check { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
 
 /* Keyboard focus dekhine */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-  outline: 3px solid #f59e0b;
+  outline: 3px solid var(--amber);
   outline-offset: 2px;
 }
 
-/* ---------- Summary ---------- */
+/* ---------- Summary: Grid ---------- */
 .summary {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -78,10 +127,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .stat {
   background: var(--blue-light);
+  border-top: 4px solid var(--teal);
   border-radius: var(--radius);
   padding: 0.75rem;
 }
-.stat strong { display: block; font-size: 1.5rem; color: var(--blue); }
+.stat strong { display: block; font-size: 1.5rem; color: var(--navy); }
 .stat span { font-size: 0.9rem; color: var(--muted); }
 
 #message { font-weight: 600; color: var(--muted); }
@@ -95,31 +145,33 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .route-card {
   background: var(--white);
   border: 1px solid var(--border);
+  border-top: 5px solid var(--amber);
   border-radius: var(--radius);
   padding: 1rem;
 }
-.route-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.route-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; color: var(--navy); }
 .route-card p { margin: 0.2rem 0; color: var(--muted); }
 .badge {
   display: inline-block;
-  padding: 0.1rem 0.6rem;
+  padding: 0.1rem 0.7rem;
   border-radius: 999px;
-  background: var(--blue-light);
-  color: var(--blue);
+  background: var(--teal);
+  color: var(--white);
   font-size: 0.85rem;
   font-weight: 600;
 }
 .fav-btn {
   margin-top: 0.5rem;
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--blue);
-  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--teal);
+  border-radius: 8px;
   background: var(--white);
-  color: var(--blue);
+  color: var(--teal);
   font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
 }
-.fav-btn.saved { background: var(--blue); color: var(--white); }
+.fav-btn.saved { background: var(--teal); color: var(--white); }
 
 /* ---------- Map ---------- */
 #map iframe {
@@ -134,20 +186,27 @@ form { display: flex; flex-direction: column; gap: 1rem; max-width: 480px; }
 .field { display: flex; flex-direction: column; gap: 0.3rem; }
 .error { color: var(--error); font-size: 0.9rem; min-height: 1.2em; }
 button[type="submit"] {
-  padding: 0.7rem;
+  padding: 0.75rem;
   border: none;
-  border-radius: 6px;
-  background: var(--blue);
+  border-radius: 8px;
+  background: var(--teal);
   color: var(--white);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 
-footer { padding: 1rem; text-align: center; color: var(--muted); }
+footer {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--white);
+  background: var(--navy);
+}
+footer a { color: var(--amber); }
 
 /* ---------- Media query 1: tablet (700px+) ---------- */
 @media (min-width: 700px) {
+  .hero-title { font-size: 4rem; }
   .controls { flex-direction: row; flex-wrap: wrap; align-items: end; }
   .controls > label:not(.check), .controls > input, .controls > select { width: auto; flex: 1 1 180px; }
   .summary { grid-template-columns: repeat(4, 1fr); }
@@ -156,7 +215,9 @@ footer { padding: 1rem; text-align: center; color: var(--muted); }
 
 /* ---------- Media query 2: laptop (1024px+) ---------- */
 @media (min-width: 1024px) {
-  h1 { font-size: 2.2rem; }
+  .hero { min-height: 85vh; }
+  .hero-title { font-size: 5rem; }
+  .slogan { font-size: 1.3rem; }
   .route-list { grid-template-columns: repeat(3, 1fr); }
   #map iframe { height: 420px; }
 }
