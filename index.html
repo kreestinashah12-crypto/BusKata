@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BusKata - Kun bus kata janchha?</title>
+  <title>BusKata - Which bus goes where?</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -19,48 +19,53 @@
       <circle cx="44" cy="52" r="6" fill="#ffffff"/>
     </svg>
     <h1 class="hero-title">BusKata</h1>
-    <p class="slogan">Kun bus kata janchha? Fare ra time, euta thau ma.</p>
+    <p class="slogan">Which bus goes where? Real fares and times, in one place.</p>
     <nav aria-label="Main">
       <a href="#about">About</a>
       <a href="#routes">Routes</a>
       <a href="#map">Map</a>
       <a href="#report">Report</a>
     </nav>
-    <a class="cta" href="#routes">Routes herne</a>
+    <a class="cta" href="#routes">Find a route</a>
   </header>
 
   <main>
     <section id="about" class="panel">
-      <h2>Yo site k ho?</h2>
-      <p>Yaha aafno shabda ma 3-4 line lekhnus: SDG 11 k ho, bus ko problem k ho, ra yo kina mahatwopurna chha.</p>
-      <p>Real figure: yaha euta figure ra tesko source lekhnus.</p>
+      <h2>About this site</h2>
+      <p>TODO: write 3-4 lines in your own words: what SDG 11 is, what the bus problem is in your area, and why it matters.</p>
+      <p>TODO: add one real figure and its source.</p>
     </section>
 
     <section id="routes">
-      <h2>Bus routes</h2>
+      <h2>Find a route</h2>
 
       <div class="controls">
-        <label for="search">Route ya stop khojnus</label>
-        <input type="search" id="search" placeholder="e.g. Baneshwor">
+        <label for="fromStop">From</label>
+        <input type="text" id="fromStop" list="stopList" placeholder="e.g. Ratna Park" autocomplete="off">
+
+        <label for="toStop">To</label>
+        <input type="text" id="toStop" list="stopList" placeholder="e.g. Baneshwor" autocomplete="off">
+
+        <datalist id="stopList"></datalist>
 
         <label for="typeFilter">Type</label>
         <select id="typeFilter">
-          <option value="all">Sabai type</option>
+          <option value="all">All types</option>
           <option value="bus">Bus</option>
           <option value="micro">Micro</option>
           <option value="tempo">Tempo</option>
           <option value="sajha">Sajha</option>
         </select>
 
-        <label for="sortSelect">Fare anusar</label>
+        <label for="sortSelect">Sort by fare</label>
         <select id="sortSelect">
-          <option value="none">Sort nagarne</option>
-          <option value="asc">Sasto pahila</option>
-          <option value="desc">Mahango pahila</option>
+          <option value="none">No sorting</option>
+          <option value="asc">Cheapest first</option>
+          <option value="desc">Most expensive first</option>
         </select>
 
         <label class="check">
-          <input type="checkbox" id="savedOnly"> Saved matra
+          <input type="checkbox" id="savedOnly"> Saved only
         </label>
       </div>
 
@@ -70,23 +75,23 @@
     </section>
 
     <section id="map">
-      <h2>Kathmandu ko map</h2>
+      <h2>Map of Kathmandu</h2>
       <iframe title="Map of Kathmandu" loading="lazy"
         src="https://www.openstreetmap.org/export/embed.html?bbox=85.27%2C27.66%2C85.38%2C27.74&amp;layer=mapnik"></iframe>
     </section>
 
     <section id="report" class="panel">
-      <h2>Naya route report garnus</h2>
+      <h2>Report a new route</h2>
       <form id="reportForm" novalidate>
         <div class="field">
-          <label for="fName">Route ko naam</label>
+          <label for="fName">Route name</label>
           <input type="text" id="fName" required>
           <span class="error" id="errName"></span>
         </div>
         <div class="field">
           <label for="fType">Type</label>
           <select id="fType" required>
-            <option value="">Chhannus</option>
+            <option value="">Choose a type</option>
             <option value="bus">Bus</option>
             <option value="micro">Micro</option>
             <option value="tempo">Tempo</option>
@@ -101,16 +106,17 @@
         </div>
         <div class="field">
           <label class="check">
-            <input type="checkbox" id="fSat"> Sanibar chalchha
+            <input type="checkbox" id="fSat"> Runs on Saturday
           </label>
         </div>
-        <button type="submit">Route thapnus</button>
+        <button type="submit">Add route</button>
       </form>
     </section>
   </main>
 
   <footer>
-    <p>Data: aafai ra saathi bata collect gareko. Dekhnus <a href="sources.md">sources.md</a>.</p>
+    <p>Data collected by me from friends who ride these routes and from my own trips. See <a href="sources.md">sources.md</a>.</p>
   </footer>
 
 </body>
+</html>

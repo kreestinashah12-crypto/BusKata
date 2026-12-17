@@ -15,7 +15,7 @@
     "runsSaturday": true,
     "stops": [],
     "fareNote": null,
-    "note": "Antim bus ko time fix chhaina",
+    "note": "Last bus time is not fixed",
     "lastChecked": null
   },
   {
@@ -34,7 +34,7 @@
     "runsSaturday": true,
     "stops": [],
     "fareNote": null,
-    "note": "Antim bus ko time fix chhaina",
+    "note": "Last bus time is not fixed",
     "lastChecked": null
   },
   {
@@ -52,8 +52,8 @@
     "scheduleType": "frequent",
     "runsSaturday": true,
     "stops": [],
-    "fareNote": "Student fare 20-25",
-    "note": "Dherai bus chalchha, jun aayo tyo chadne, fix time chhaina",
+    "fareNote": null,
+    "note": "Many buses run, board whichever comes first. Student fare 20-25",
     "lastChecked": null
   },
   {
@@ -72,7 +72,7 @@
     "runsSaturday": true,
     "stops": [],
     "fareNote": null,
-    "note": "Dinbhari bhid hunchha",
+    "note": "Crowded through the day",
     "lastChecked": null
   },
   {
@@ -90,8 +90,8 @@
     "scheduleType": "frequent",
     "runsSaturday": true,
     "stops": [],
-    "fareNote": "Bus anusar farak hunchha (25-50)",
-    "note": "Bihan dekhi sanjh samma chalchha, micro khasai jandaina",
+    "fareNote": null,
+    "note": "Fare varies by bus (25-50). Runs from morning to evening, micros rarely go",
     "lastChecked": null
   },
   {
@@ -109,8 +109,8 @@
     "scheduleType": "fixed",
     "runsSaturday": true,
     "stops": [],
-    "fareNote": "Fare 35-50, student 19-28",
-    "note": "Micro khasai chaldaina",
+    "fareNote": null,
+    "note": "Fare 35-50, student 19-28. Micros rarely run",
     "lastChecked": null
   },
   {
@@ -128,8 +128,8 @@
     "scheduleType": "frequent",
     "runsSaturday": true,
     "stops": [],
-    "fareNote": "15-30 minute ma bus aauchha",
-    "note": "Local bus ra Bhaktapur Yatayat",
+    "fareNote": null,
+    "note": "Local bus and Bhaktapur Yatayat, every 15-30 minutes",
     "lastChecked": null
   },
   {
@@ -147,8 +147,8 @@
     "scheduleType": "frequent",
     "runsSaturday": true,
     "stops": [],
-    "fareNote": "10-15 minute ma bus aauchha",
-    "note": "Kalanki chowk bata chadne",
+    "fareNote": null,
+    "note": "Board at Kalanki chowk, every 10-15 minutes",
     "lastChecked": null
   },
   {
@@ -168,8 +168,8 @@
     "stops": [
       "Mid Baneshwor"
     ],
-    "fareNote": "Fare 25-30 farak hunchha",
-    "note": "Tempo ma student discount hudaina",
+    "fareNote": null,
+    "note": "Tempo, no student discount. Fare 25-30. Via Mid Baneshwor",
     "lastChecked": null
   },
   {
@@ -193,8 +193,8 @@
       "Baneshwor",
       "Tinkune"
     ],
-    "fareNote": "15-20 minute ma bus aauchha",
-    "note": "Night bus 20:00 dekhi 23:00 samma",
+    "fareNote": null,
+    "note": "Night bus runs 20:00 to 23:00, every 15-20 minutes",
     "lastChecked": null
   },
   {
@@ -213,7 +213,7 @@
     "runsSaturday": true,
     "stops": [],
     "fareNote": null,
-    "note": "Student discount hudaina. Route ko naam confirm garne",
+    "note": "Sajha, no student discount. Route name to be confirmed",
     "lastChecked": null
   },
   {
@@ -232,7 +232,7 @@
     "runsSaturday": true,
     "stops": [],
     "fareNote": null,
-    "note": "Local bus. Route ko naam confirm garne",
+    "note": "Local bus. Route name to be confirmed",
     "lastChecked": null
   },
   {
@@ -251,7 +251,7 @@
     "runsSaturday": true,
     "stops": [],
     "fareNote": null,
-    "note": "Micro ma student discount hudaina. Route ko naam confirm garne",
+    "note": "Micro, no student discount. Route name to be confirmed",
     "lastChecked": null
   },
   {
@@ -269,8 +269,8 @@
     "scheduleType": "frequent",
     "runsSaturday": true,
     "stops": [],
-    "fareNote": "Fare 30-40, 15-30 minute ma bus",
-    "note": "Local bus, student discount hudaina",
+    "fareNote": null,
+    "note": "Local bus, no student discount. Fare 30-40, every 15-30 minutes",
     "lastChecked": null
   },
   {
@@ -289,7 +289,7 @@
     "runsSaturday": true,
     "stops": [],
     "fareNote": null,
-    "note": "Local bus, dinbhari chalchha",
+    "note": "Local bus, runs all day",
     "lastChecked": null
   },
   {
@@ -308,7 +308,7 @@
     "runsSaturday": true,
     "stops": [],
     "fareNote": null,
-    "note": "Micro ma student card chaldaina",
+    "note": "Micro, student card not accepted",
     "lastChecked": null
   }
 ]

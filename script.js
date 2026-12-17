@@ -4,7 +4,9 @@ const EXTRA_KEY = "buskata-extra-routes";
 
 // ---------- Elements ----------
 const els = {
-  search: document.getElementById("search"),
+  from: document.getElementById("fromStop"),
+  to: document.getElementById("toStop"),
+  stopList: document.getElementById("stopList"),
   typeFilter: document.getElementById("typeFilter"),
   sortSelect: document.getElementById("sortSelect"),
   savedOnly: document.getElementById("savedOnly"),
@@ -32,11 +34,11 @@ const writeStorage = (key, value) => {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // storage full ya block bhayo bhane page nabigarne
+    // storage full or blocked: the page should still work
   }
 };
 
-// ---------- Safe text (kasaile form ma HTML halyo bhane) ----------
+// ---------- Safe text (in case someone types HTML in the form) ----------
 const escapeHtml = (text) =>
   String(text).replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -51,26 +53,45 @@ const loadRoutes = async () => {
     const extras = readStorage(EXTRA_KEY, []);
     allRoutes = [...data, ...extras];
     favourites = readStorage(FAV_KEY, []);
+    fillStopSuggestions();
     render();
   } catch (error) {
     els.message.textContent =
-      "Data load garna sakiyena. Page refresh garnus, ya Live Server ma kholnus.";
+      "Could not load the route data. Please refresh the page or open it with Live Server.";
   }
 };
 
+// ---------- Stop suggestions (datalist) ----------
+const fillStopSuggestions = () => {
+  const stops = allRoutes
+    .flatMap(({ from, to, stops }) => [from, to, ...stops])
+    .filter(Boolean);
+  const unique = [...new Set(stops)].sort();
+  els.stopList.innerHTML = unique
+    .map((stop) => `<option value="${escapeHtml(stop)}"></option>`)
+    .join("");
+};
+
 // ---------- Search + filter + sort ----------
-const matchesText = ({ name, from, to, stops }, text) =>
-  [name, from, to, ...stops].join(" ").toLowerCase().includes(text);
+// Every typed word must appear somewhere in the route's places, in any order.
+// Routes run both ways, so "from" and "to" can match any place on the route.
+const matchesPlace = ({ name, from, to, stops }, text) => {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  const places = [name, from, to, ...stops].join(" ").toLowerCase();
+  return words.every((word) => places.includes(word));
+};
 
 const getVisibleRoutes = () => {
-  const text = els.search.value.trim().toLowerCase();
+  const fromText = els.from.value;
+  const toText = els.to.value;
   const type = els.typeFilter.value;
   const sort = els.sortSelect.value;
 
   const result = allRoutes
     .filter((route) => type === "all" || route.type === type)
     .filter((route) => !els.savedOnly.checked || favourites.includes(route.id))
-    .filter((route) => matchesText(route, text));
+    .filter((route) => matchesPlace(route, fromText))
+    .filter((route) => matchesPlace(route, toText));
 
   if (sort === "asc") return [...result].sort((a, b) => a.fare - b.fare);
   if (sort === "desc") return [...result].sort((a, b) => b.fare - a.fare);
@@ -80,26 +101,26 @@ const getVisibleRoutes = () => {
 // ---------- Cards ----------
 const cardHTML = (route) => {
   const { id, name, from, to, type, fare, studentFare, firstBus, lastBus, runsSaturday, note } = route;
+  const saved = favourites.includes(id);
   const mapUrl = from && to
     ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(from + ", Kathmandu")}&destination=${encodeURIComponent(to + ", Kathmandu")}`
     : "";
-  const saved = favourites.includes(id);
   const time = firstBus && lastBus
-    ? `${firstBus} dekhi ${lastBus} samma`
-    : "Dinbhari chalchha, fix time chhaina";
+    ? `${firstBus} to ${lastBus}`
+    : "Runs all day, no fixed time";
 
   return `
     <article class="route-card">
       <h3>${escapeHtml(name)}</h3>
       <p><span class="badge">${escapeHtml(type)}</span></p>
       <p>Fare: Rs ${fare}</p>
-      <p>Student fare: ${studentFare !== null ? "Rs " + studentFare : "thaha chhaina"}</p>
+      <p>Student fare: ${studentFare !== null ? "Rs " + studentFare : "not known"}</p>
       <p>Time: ${time}</p>
-      <p>Sanibar: ${runsSaturday ? "chalchha" : "chaldaina"}</p>
+      <p>Saturday: ${runsSaturday ? "runs" : "does not run"}</p>
       ${note ? `<p>${escapeHtml(note)}</p>` : ""}
-      ${mapUrl ? `<p><a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">Map ma herne</a></p>` : ""}
+      ${mapUrl ? `<p><a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">View on map</a></p>` : ""}
       <button class="fav-btn ${saved ? "saved" : ""}" data-id="${id}" aria-pressed="${saved}">
-        ${saved ? "Saved" : "Save garnus"}
+        ${saved ? "Saved" : "Save"}
       </button>
     </article>`;
 };
@@ -107,7 +128,7 @@ const cardHTML = (route) => {
 const renderCards = (routes) => {
   els.list.innerHTML = routes.map(cardHTML).join("");
   els.message.textContent = routes.length === 0
-    ? "Kunai route bhetiyena. Arko shabda ya filter try garnus."
+    ? "No route found. Try a different stop, or clear the search and filters."
     : "";
 };
 
@@ -126,10 +147,10 @@ const renderSummary = (routes) => {
   const average = count ? Math.round(total / count) : 0;
 
   els.summary.innerHTML = `
-    <div class="stat"><strong>${count}</strong><span>route dekhaiyeko</span></div>
+    <div class="stat"><strong>${count}</strong><span>routes shown</span></div>
     <div class="stat"><strong>Rs ${average}</strong><span>average fare</span></div>
-    <div class="stat"><strong>Rs ${count ? cheapest : 0}</strong><span>sabai bhanda sasto</span></div>
-    <div class="stat"><strong>${saturday} of ${count}</strong><span>sanibar chalchha</span></div>`;
+    <div class="stat"><strong>Rs ${count ? cheapest : 0}</strong><span>cheapest fare</span></div>
+    <div class="stat"><strong>${saturday} of ${count}</strong><span>run on Saturday</span></div>`;
 };
 
 const render = () => {
@@ -138,7 +159,7 @@ const render = () => {
   renderSummary(routes);
 };
 
-// ---------- Favourites (event delegation: euta listener) ----------
+// ---------- Favourites (event delegation: one listener) ----------
 const toggleFavourite = (id) => {
   favourites = favourites.includes(id)
     ? favourites.filter((favId) => favId !== id)
@@ -154,7 +175,8 @@ els.list.addEventListener("click", (event) => {
 });
 
 // ---------- Controls ----------
-els.search.addEventListener("input", render);
+els.from.addEventListener("input", render);
+els.to.addEventListener("input", render);
 els.typeFilter.addEventListener("change", render);
 els.sortSelect.addEventListener("change", render);
 els.savedOnly.addEventListener("change", render);
@@ -171,15 +193,15 @@ const validateForm = (name, type, fare) => {
   setError("errFare", "");
 
   if (name.length < 3) {
-    setError("errName", "Route ko naam kamti ma 3 akshar ko hunu parcha.");
+    setError("errName", "Route name must be at least 3 characters.");
     valid = false;
   }
   if (type === "") {
-    setError("errType", "Type chhannus.");
+    setError("errType", "Please choose a type.");
     valid = false;
   }
   if (!Number.isFinite(fare) || fare < 1 || fare > 500) {
-    setError("errFare", "Fare 1 dekhi 500 bichko number hunu parcha.");
+    setError("errFare", "Fare must be a number between 1 and 500.");
     valid = false;
   }
   return valid;
@@ -199,7 +221,7 @@ els.form.addEventListener("submit", (event) => {
     id: Date.now(),
     name, from: "", to: "", type, fare,
     studentFare: null, firstBus: null, lastBus: null,
-    runsSaturday, stops: [], note: "Naya report gareko route",
+    runsSaturday, stops: [], note: "Reported by a visitor",
   };
 
   const extras = readStorage(EXTRA_KEY, []);
@@ -207,6 +229,7 @@ els.form.addEventListener("submit", (event) => {
   allRoutes = [...allRoutes, newRoute];
 
   els.form.reset();
+  fillStopSuggestions();
   render();
 });
 
