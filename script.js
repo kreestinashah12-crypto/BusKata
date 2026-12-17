@@ -79,7 +79,10 @@ const getVisibleRoutes = () => {
 
 // ---------- Cards ----------
 const cardHTML = (route) => {
-  const { id, name, type, fare, studentFare, firstBus, lastBus, runsSaturday, note } = route;
+  const { id, name, from, to, type, fare, studentFare, firstBus, lastBus, runsSaturday, note } = route;
+  const mapUrl = from && to
+    ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(from + ", Kathmandu")}&destination=${encodeURIComponent(to + ", Kathmandu")}`
+    : "";
   const saved = favourites.includes(id);
   const time = firstBus && lastBus
     ? `${firstBus} dekhi ${lastBus} samma`
@@ -94,6 +97,7 @@ const cardHTML = (route) => {
       <p>Time: ${time}</p>
       <p>Sanibar: ${runsSaturday ? "chalchha" : "chaldaina"}</p>
       ${note ? `<p>${escapeHtml(note)}</p>` : ""}
+      ${mapUrl ? `<p><a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener">Map ma herne</a></p>` : ""}
       <button class="fav-btn ${saved ? "saved" : ""}" data-id="${id}" aria-pressed="${saved}">
         ${saved ? "Saved" : "Save garnus"}
       </button>
