@@ -174,4 +174,37 @@ const validateForm = (name, type, fare) => {
     setError("errType", "Type chhannus.");
     valid = false;
   }
-  if (!Number.isFinite(fare) || fare
+  if (!Number.isFinite(fare) || fare < 1 || fare > 500) {
+    setError("errFare", "Fare 1 dekhi 500 bichko number hunu parcha.");
+    valid = false;
+  }
+  return valid;
+};
+
+els.form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const name = document.getElementById("fName").value.trim();
+  const type = document.getElementById("fType").value;
+  const fare = Number(document.getElementById("fFare").value);
+  const runsSaturday = document.getElementById("fSat").checked;
+
+  if (!validateForm(name, type, fare)) return;
+
+  const newRoute = {
+    id: Date.now(),
+    name, from: "", to: "", type, fare,
+    studentFare: null, firstBus: null, lastBus: null,
+    runsSaturday, stops: [], note: "Naya report gareko route",
+  };
+
+  const extras = readStorage(EXTRA_KEY, []);
+  writeStorage(EXTRA_KEY, [...extras, newRoute]);
+  allRoutes = [...allRoutes, newRoute];
+
+  els.form.reset();
+  render();
+});
+
+// ---------- Start ----------
+loadRoutes();

@@ -1,34 +1,46 @@
-# Network Testing – Clean Kathmandu
+# NETWORK.md: Unit 1 analysis of my live site
 
-## 1. Introduction
-Network testing was performed using the Network tab in Google Chrome Developer Tools.
+Live site: https://YOUR-USERNAME.github.io/sdg-local-impact/
 
-## 2. Testing Process
-1. Opened the Clean Kathmandu website in the browser.
-2. Opened Developer Tools using Ctrl + Shift + I.
-3. Selected the Network tab.
-4. Reloaded the website using Ctrl + R.
-5. Observed the files loaded by the website.
+<!-- Do this on your LIVE GitHub Pages link: right-click > Inspect > Network tab > refresh. Take screenshots, save them in the images/ folder, and fill every part below in your own words. Delete these comments at the end. -->
 
-## 3. Network Requests
-The following files were successfully loaded:
+## 1. The page request (index.html)
+- Method: ____
+- Status code: ____
+- Screenshot: ![page request](images/network-page.png)
 
-- index.html
-- style.css
-- script.js
-- data.json
+## 2. The data.json request
+- Method: ____
+- Status code: ____
+- Screenshot: ![data.json request](images/network-data.png)
 
-## 4. Data Fetching
-The data.json file was successfully fetched by JavaScript. Its response contained the project records in JSON format.
+## 3. Three response headers and what they mean
+<!-- Click a request > Headers > Response Headers. Pick three that you really see, for example content-type, cache-control, etag, last-modified, server, content-length. -->
+1. ____: ____ means ____
+2. ____: ____ means ____
+3. ____: ____ means ____
 
-## 5. Screenshots
-The screenshots below show the Network requests and JSON response.
+## 4. Second load
+<!-- Refresh the page again with "Disable cache" UNTICKED. Look at the Status or Size column for 304 or "from cache". -->
+- What I saw: ____
+- What it means: ____
+- Screenshot: ![second load](images/network-second.png)
 
-[Insert Network Screenshot 1 here]
+## 5. Anatomy of my page URL
+- Scheme: https
+- Host: YOUR-USERNAME.github.io
+- Path: /sdg-local-impact/
+- (Explain in one line what each part does.)
 
-[Insert Network Screenshot 2 here]
+## 6. DNS result
+<!-- In the terminal run: nslookup YOUR-USERNAME.github.io -->
+Paste the result here and explain in one or two lines what the IP address means:
+```
+(paste nslookup output)
+```
 
-[Insert Network Screenshot 3 here]
+## 7. Static or dynamic?
+My site is ____ because ____.
 
-## 6. Conclusion
-The Network test confirmed that the website successfully loads its HTML, CSS, JavaScript, and JSON data files. The records are fetched dynamically from data.json.
+## 8. What happens between typing my URL and seeing the page
+<!-- Viva question. Write the steps in your own words: DNS lookup, TCP/TLS connection (HTTPS), HTTP GET request, server response, browser reads HTML, then requests style.css, script.js, data.json, then renders. -->
