@@ -1,7 +1,7 @@
 # BusKata: Kun bus kata janchha?
 
 **SDG 11: Sustainable Cities and Communities**
-Live site: https://YOUR-USERNAME.github.io/sdg-local-impact/
+Live site: https://kreestinashah12-crypto.github.io/BusKata/
 
 ## The problem
 Many people in Kathmandu do not know which bus, micro or tempo goes where, how much the fare is, or until what time it runs. New riders, students and visitors have to keep asking strangers. (Write this in your own words.)

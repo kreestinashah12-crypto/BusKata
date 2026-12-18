@@ -1,6 +1,6 @@
 # NETWORK.md: Unit 1 analysis of my live site
 
-Live site: https://YOUR-USERNAME.github.io/sdg-local-impact/
+Live site: https://kreestinashah12-crypto.github.io/BusKata/
 
 <!-- Do this on your LIVE GitHub Pages link: right-click > Inspect > Network tab > refresh. Take screenshots, save them in the images/ folder, and fill every part below in your own words. Delete these comments at the end. -->
 
@@ -28,12 +28,12 @@ Live site: https://YOUR-USERNAME.github.io/sdg-local-impact/
 
 ## 5. Anatomy of my page URL
 - Scheme: https
-- Host: YOUR-USERNAME.github.io
-- Path: /sdg-local-impact/
+- Host: kreestinashah12-crypto.github.io
+- Path: /BusKata/
 - (Explain in one line what each part does.)
 
 ## 6. DNS result
-<!-- In the terminal run: nslookup YOUR-USERNAME.github.io -->
+<!-- In the terminal run: nslookup kreestinashah12-crypto.github.io -->
 Paste the result here and explain in one or two lines what the IP address means:
 ```
 (paste nslookup output)
