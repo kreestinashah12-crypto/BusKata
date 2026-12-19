@@ -6,14 +6,14 @@ Live site: https://kreestinashah12-crypto.github.io/BusKata/
 - Method: GET
 - Status code: 200 OK
 - Request URL: https://kreestinashah12-crypto.github.io/BusKata/
-- Screenshot: ![page request](images/network-page.png)
+- Screenshot: ![page request](screenshots/network.first.load.png)
 
 The browser asked the GitHub Pages server for the page with GET, and the server answered 200 OK with the HTML.
 
 ## 2. The data.json request
 - Method: GET
 - Status code: 200 OK
-- Screenshot: ![data.json request](images/network-data.png)
+- Screenshot: ![data.json request](screenshots/network.data.%20jason.headers.png)
 
 After the page loaded, my script.js called `fetch("data.json")`. This is a second request, made by JavaScript, that brings the route data.
 
@@ -25,7 +25,7 @@ After the page loaded, my script.js called `fetch("data.json")`. This is a secon
 ## 4. Second load
 - What I saw: when I refreshed again, the Size column showed "(disk cache)" for the page, script.js and data.json.
 - What it means: the browser used the copy it had saved on my computer instead of downloading the files again, so the page loaded faster. (I did not see a 304 response; the browser did not need to ask the server at all.)
-- Screenshot: ![second load](images/network-second.png)
+- Screenshot: ![second load](screenshots/network.second.load.page.png)
 
 ## 5. Anatomy of my page URL
 `https://kreestinashah12-crypto.github.io/BusKata/`
