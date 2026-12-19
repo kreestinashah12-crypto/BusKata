@@ -196,6 +196,10 @@ const validateForm = (name, type, fare) => {
     setError("errName", "Route name must be at least 3 characters.");
     valid = false;
   }
+  if (/^\d+$/.test(name)) {
+    setError("errName", "Route name cannot be only numbers.");
+    valid = false;
+  }
   if (type === "") {
     setError("errType", "Please choose a type.");
     valid = false;
